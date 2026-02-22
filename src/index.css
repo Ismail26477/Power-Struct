@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 224 45% 7%;
+    --foreground: 252 47% 93%;
+
+    --card: 224 40% 12%;
+    --card-foreground: 252 47% 93%;
+
+    --popover: 224 40% 12%;
+    --popover-foreground: 252 47% 93%;
+
+    --primary: 224 43% 44%;
+    --primary-foreground: 252 47% 93%;
+
+    --secondary: 220 71% 67%;
+    --secondary-foreground: 224 45% 7%;
+
+    --muted: 222 35% 18%;
+    --muted-foreground: 222 20% 60%;
+
+    --accent: 42 78% 55%;
+    --accent-foreground: 224 45% 7%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 224 30% 20%;
+    --input: 224 30% 20%;
+    --ring: 220 71% 67%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 224 40% 10%;
+    --sidebar-foreground: 252 47% 93%;
+    --sidebar-primary: 220 71% 67%;
+    --sidebar-primary-foreground: 224 45% 7%;
+    --sidebar-accent: 224 30% 18%;
+    --sidebar-accent-foreground: 252 47% 93%;
+    --sidebar-border: 224 30% 20%;
+    --sidebar-ring: 220 71% 67%;
+
+    --gold: 42 78% 55%;
+    --gold-foreground: 224 45% 7%;
+    --deep-blue: 224 43% 44%;
+    --light-blue: 222 33% 58%;
+    --soft-grey: 222 35% 77%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-secondary to-accent;
+  }
+
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-md border border-border/50 rounded-2xl;
+  }
+
+  .gold-gradient {
+    @apply bg-gradient-to-r from-accent to-[hsl(38,70%,50%)];
+  }
+
+  .blue-gradient {
+    @apply bg-gradient-to-br from-primary to-secondary;
+  }
+
+  .section-padding {
+    @apply px-5 py-12;
+  }
+
+  .animate-count-up {
+    animation: countUp 2s ease-out forwards;
+  }
+
+  @keyframes countUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideLeft {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .animate-slide-left {
+    animation: slideLeft 20s linear infinite;
+  }
+}
